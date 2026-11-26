@@ -257,7 +257,7 @@ def main():
         app.add_handler(CommandHandler(command, handler))
 
     logger.info("Fasela Gold started")
-    app.run_polling()
+    app.run_webhook(listen="0.0.0.0", port=int(os.environ.get("PORT", 10000)), webhook_url=os.environ["RENDER_EXTERNAL_URL"])
 
 
 if __name__ == "__main__":
